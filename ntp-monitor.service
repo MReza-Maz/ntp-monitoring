@@ -1,0 +1,20 @@
+[Unit]
+Description=Chrony NTP Monitoring Web Dashboard
+After=network.target chrony.service
+Wants=chrony.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/ntp-monitor
+ExecStart=/usr/bin/python3 /opt/ntp-monitor/app.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
